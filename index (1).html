@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0A0A0B">
+<title>DJAMAS ELIO BOT</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0A0B;--s1:#16181C;--s2:#1E2127;--ln:#262A31;--iv:#F4EFE4;--mu:#9AA0AA;--gold:#D9BF8C;--buy:#4FD19A;--sell:#F2736D;--amb:#F0B45A;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--iv);font-family:Inter,system-ui,sans-serif}
+.app{height:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+header{display:flex;align-items:center;gap:12px;padding:16px 20px 12px;border-bottom:1px solid var(--s2)}
+.brand{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:20px;letter-spacing:.14em}.brand b{color:var(--gold)}
+.st{font-size:12px;color:var(--mu);display:flex;align-items:center;gap:6px;margin-top:2px}.st i{width:7px;height:7px;border-radius:50%;background:var(--buy)}
+#msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+#msgs::before{content:"";margin-top:auto}
+.m{max-width:88%;animation:in .35s ease both}
+.u{align-self:flex-end;background:var(--s2);border-radius:18px 18px 4px 18px;padding:8px;width:250px}
+.u img{display:block;width:100%;max-height:200px;object-fit:cover;border-radius:12px}
+.u p{margin:0;padding:4px 6px;font-size:14px;line-height:1.45;word-break:break-word}
+.meta{display:flex;justify-content:space-between;font-size:12px;color:var(--mu);padding:6px 4px 0}
+.b{align-self:flex-start;background:var(--s1);border-radius:18px 18px 18px 4px;padding:12px 14px;font-size:14px;line-height:1.5;white-space:pre-wrap}
+.warn{background:rgba(232,163,61,.12);color:var(--amb)}
+.dots{display:flex;gap:5px;padding:16px 14px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--mu);animation:bl 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+.card{align-self:stretch;max-width:100%;background:var(--s1);border:1px solid var(--ln);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pill{font-size:12px;font-weight:700;letter-spacing:.14em;padding:6px 12px;border-radius:999px}
+.pill.sell{background:rgba(242,115,109,.14);color:var(--sell)}.pill.buy{background:rgba(79,209,154,.14);color:var(--buy)}
+.lb{font-size:11px;letter-spacing:.08em;color:var(--mu)}
+.big{font-size:32px;font-weight:600;white-space:nowrap}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.g3>div{background:var(--s2);border-radius:12px;padding:10px}.g3 b{display:block;font-size:15px;font-weight:600;white-space:nowrap}
+.sl{color:var(--sell)}.tp{color:var(--buy)}
+.foot{border-top:1px solid var(--ln);padding-top:12px}.foot b{display:block;font-size:14px;font-weight:600}
+.alert{background:rgba(232,163,61,.12);border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.4;color:var(--amb)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{min-height:44px;padding:0 14px;background:none;border:1px solid #2A2F37;border-radius:999px;color:var(--gold);font:500 12px Inter,sans-serif;cursor:pointer}
+form{display:flex;align-items:center;gap:10px;padding:12px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--s2)}
+.ic{width:44px;height:44px;flex:none;border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.at{background:var(--s2)}.sd{background:var(--gold)}.sd:disabled{opacity:.4}
+#t{flex:1;min-width:0;height:44px;background:var(--s1);border:1px solid var(--ln);border-radius:22px;padding:0 16px;color:var(--iv);font:400 14px Inter,sans-serif;outline:none}
+#t:focus{border-color:var(--gold)}#t::placeholder{color:#8A909B}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes bl{0%,100%{opacity:.3}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head>
+<body><div class="app">
+<header>
+<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#D9BF8C" stroke-width="1.5"/><text x="20" y="25" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="15" font-weight="700" fill="#D9BF8C">DE</text></svg>
+<div><div class="brand">DJAMAS ELIO <b>BOT</b></div><div class="st"><i></i>En ligne · GOLD XAUUSD</div></div>
+</header>
+<main id="msgs" aria-live="polite"></main>
+<form id="f" autocomplete="off">
+<button type="button" class="ic at" id="ab" aria-label="Joindre une capture"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D9BF8C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 9"/></svg></button>
+<input id="t" aria-label="Message" placeholder="Pose une question…">
+<button type="submit" id="sb" class="ic sd" aria-label="Envoyer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A0A0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<input type="file" id="fi" accept="image/*" multiple hidden>
+</form></div>
+<script>
+const API="https://elio-bot.mitchonouamour.workers.dev";
+const $=s=>document.querySelector(s),box=$('#msgs'),fi=$('#fi'),t=$('#t'),sb=$('#sb');
+let hist=[],busy=false;
+const hm=()=>new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Porto-Novo'});
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+const put=e=>{box.appendChild(e);box.scrollTop=box.scrollHeight;return e};
+const bub=(txt,cls)=>put(el('div','m '+(cls||'b'),txt));
+function dots(){const d=el('div','m b dots');d.innerHTML='<i></i><i></i><i></i>';return put(d)}
+function userBub(txt,imgUrl){const u=el('div','m u');if(imgUrl){const i=el('img');i.alt='Capture envoyée';i.src=imgUrl;u.append(i)}if(txt)u.append(el('p','',txt));const m=el('div','meta');m.append(el('span','',imgUrl?'Capture':''),el('span','',hm()));u.append(m);return put(u)}
+function card(s){
+ const c=el('div','card m'),r=el('div','row'),sell=/sell/i.test(s.direction||'');
+ r.append(el('span','pill '+(sell?'sell':'buy'),(s.direction||'').toUpperCase()),el('span','lb',s.setup||''));c.append(r);
+ const en=el('div');en.append(el('div','lb','ENTRÉE'),el('div','big',s.entry||'—'),el('div','lb',s.entry_zone?'Zone '+s.entry_zone:''));c.append(en);
+ const g=el('div','g3');
+ [['SL',s.sl,'sl'],['TP1',s.tp1,'tp'],['TP2',s.tp2,'tp'],['TP3',s.tp3,'tp']].forEach(x=>{if(x[1]){const d=el('div');d.append(el('span','lb',x[0]),el('b',x[2],x[1]));g.append(d)}});c.append(g);
+ const f=el('div','row foot');
+ [['Risk/Reward',s.rr,''],['Biais fond.',s.bias,''],['Qualité',s.quality,'color:var(--gold)']].forEach(x=>{const d=el('div');d.append(el('span','lb',x[0]),el('b','',x[1]||'—'));if(x[2])d.lastChild.style.cssText=x[2];f.append(d)});c.append(f);
+ if(s.probability)c.append(el('div','lb',s.probability));
+ if(s.wait)c.append(el('div','alert',s.wait));
+ return put(c)}
+function chips(s,w){
+ const Q=[['Pourquoi cette zone ?',w&&w.zone],['Pourquoi cette entrée ?',w&&w.entry],['Pourquoi ce SL ?',w&&w.sl],['Qu’est-ce qui invalide ?',s.invalidation]].filter(x=>x[1]);
+ if(!Q.length)return;const c=el('div','chips m');
+ Q.forEach(x=>{const b=el('button','',x[0]);b.type='button';b.onclick=()=>{userBub(x[0]);hist.push({role:'user',text:x[0]},{role:'model',text:x[1]});const d=dots();setTimeout(()=>{d.remove();bub(x[1])},500)};c.append(b)});put(c)}
+function show(d){
+ if(d.text)bub(d.text,d.kind==='need_more'?'b warn':'b');
+ if(d.scenario&&d.scenario.direction){card(d.scenario);chips(d.scenario,d.why)}}
+async function ask(msg){
+ if(busy)return;busy=true;sb.disabled=true;
+ hist.push({role:'user',text:msg.text||'',image:msg.image});
+ const d=dots();
+ try{
+  const body=hist.slice(-12).map((m,i,a)=>({role:m.role,text:m.text,image:(m.image&&a.length-i<=4)?m.image:undefined}));
+  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:body})});
+  const raw=await r.text();let j=null;try{j=JSON.parse(raw)}catch(e){}
+  d.remove();
+  if(!r.ok||!j||j.error)throw new Error((j&&j.error)||('code '+r.status));
+  if(!j.kind&&!j.text&&!j.scenario)j={kind:'chat',text:'Je n’ai pas pu lire ma propre réponse, réessaie.'};
+  hist.push({role:'model',text:JSON.stringify(j)});show(j);
+ }catch(e){d.remove();hist.pop();bub('Je n’arrive pas à joindre l’IA pour le moment ('+String(e.message).slice(0,160)+'). Réessaie dans un instant.','b warn')}
+ busy=false;sb.disabled=false}
+async function prep(file){
+ const bmp=await createImageBitmap(file),k=Math.min(1,1600/Math.max(bmp.width,bmp.height));
+ const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
+ c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+ return{mime:'image/jpeg',data:c.toDataURL('image/jpeg',.85).split(',')[1]}}
+$('#ab').onclick=()=>fi.click();
+fi.onchange=async()=>{const files=[...fi.files];fi.value='';
+ for(const f of files){try{const img=await prep(f);userBub('',URL.createObjectURL(f));await ask({text:'Capture de graphique GOLD à analyser.',image:img})}catch(e){bub('Je n’ai pas pu lire cette image.','b warn')}}};
+$('#f').onsubmit=e=>{e.preventDefault();const v=t.value.trim();if(!v||busy)return;t.value='';userBub(v);ask({text:v})};
+bub('Bienvenue. Envoie une capture de ton graphique GOLD (M15 et M3) avec le bouton image.\nJe n’ai pas encore les prix en direct ni les actualités : j’analyse uniquement ce que je vois sur tes captures.');
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script></body></html>
